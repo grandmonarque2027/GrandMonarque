@@ -2,7 +2,7 @@ import photos from './photos.mjs';
 
 const image = (n, tot = false) => { const p = photos[n]; return `<img src="/photos/${n}.webp" width="${p.w}" height="${p.h}" alt="${p.alt}"${tot ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`; };
 const photo = (n, cl = '') => `<figure class="photo ${cl}" style="--l:${photos[n].w}px">${image(n)}<figcaption>${photos[n].leg}</figcaption></figure>`;
-const tete = (nom, h1, intro, parent = '') => `<header class="titre"><div class="cadre"><p class="fil"><a href="/">Qui je suis</a> / ${parent ? '<a href="/services/">Services</a> / ' : ''}${nom}</p><h1>${h1}</h1><p class="chapo">${intro}</p>${nom === 'Le vrai et le faux' ? '' : '<p class="signe">Page parodique, écrite sans Sylvain Durif. <a href="/parodie/">Le vrai et le faux</a></p>'}</div></header>`;
+const tete = (nom, h1, intro, parent = '') => `<header class="titre"><div class="cadre"><p class="fil"><a href="/">Qui je suis</a> / ${parent ? '<a href="/services/">Services</a> / ' : ''}${nom}</p><h1>${h1}</h1><p class="chapo">${intro}</p>${nom === 'Le vrai et le faux' ? '' : '<p class="signe">Page 100% IA (merci Claude), Merci à Sylvain Durif. <a href="/parodie/">Le vrai et le faux</a></p>'}</div></header>`;
 const appel = (titre, texte) => `<section class="bloc appel"><div class="cadre"><h2>${titre}</h2><p>${texte}</p><a class="bouton clair" href="/don/">Choisir un don</a></div></section>`;
 const table = (tetes, lignes, cl = '') => `<div class="table"><table class="${cl}"><thead><tr>${tetes.map(t => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${lignes.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const mesures = l => table(['Ce qu’il propose', 'Notre commentaire'], l, 'mesures');
@@ -31,11 +31,11 @@ const dons = [
 
 export default cfg => [
 { url: '/', nom: 'Qui je suis', titre: 'Qui je suis : le Grand Monarque | Parodie de Sylvain Durif',
-  desc: 'Roi, Christ cosmique, flûtiste et ancien d’IBM : l’autobiographie parodique du Grand Monarque, de Nantua à Toubab Dialao en passant par Aldébaran.',
+  desc: 'Roi, Christ cosmique, flûtiste et ancien d’IBM : l’autobiographie du Grand Monarque, de Nantua à Toubab Dialao en passant par Aldébaran.',
   corps: `
-<header class="hero">${image('plateau', true)}<div class="cadre"><p class="mention">Autobiographie parodique</p>
+<header class="hero">${image('plateau', true)}<div class="cadre"><p class="mention">Autobiographie</p>
 <h1>Je suis le Grand Monarque</h1>
-<p class="chapo">Roi de Choisy-le-Roi, pape de Châteauneuf-du-Pape, grand rabbin, imam et Christ cosmique. Je cumule. J’ai aussi travaillé chez IBM, mais on m’en parle beaucoup moins.</p>
+<p class="chapo">Roi de Choisy-le-Roi, pape de Châteauneuf-du-Pape, grand Rabbin de Villejuif et Christ cosmique. Je cumule. J’ai aussi travaillé chez IBM, mais on m’en parle beaucoup moins.</p>
 <div class="actions"><a class="bouton" href="/don/">Faire un don à la monarchie</a><a class="bouton vide" href="/programme/">Lire le programme</a></div></div></header>
 <div class="rayures"></div>
 <p class="avertir"><span class="cadre">Ce texte est écrit par des parodistes, pas par Sylvain Durif. Les dates viennent de sources publiques, les commentaires sont inventés. <a href="/parodie/">Le vrai et le faux</a></span></p>
@@ -80,7 +80,7 @@ ${etape('2026', 'Paris', 'Candidat en août, invité de LEGEND en décembre. Pou
 <section class="bloc sable"><div class="cadre"><h2>Vérifiez vous-même</h2><p>Lisez <a href="https://2027presidentielle.fr/uploads/candidates/documents/Programme_Sylvain_Pierre_Durif_2027Presidentielle.pdf">le document complet du candidat (PDF)</a>, <a href="https://2027presidentielle.fr/uploads/candidates/documents/programme-presidentiel-2027-sylvain-pierre-durif.png">l’affiche de son programme 2027</a> et <a href="https://2027presidentielle.fr/sylvain-pierre-durif">sa fiche sur 2027presidentielle.fr</a>, consultés le 30 décembre 2026. Ce site n’appelle à voter ni pour lui, ni contre lui.</p></div></section>` },
 
 { url: '/services/', nom: 'Services', titre: 'Mes services cosmiques à Toubab Dialao | Parodie du Grand Monarque',
-  desc: 'Dépannage de vaisseau doré, cours de flûte de pan et sacre à domicile, à Toubab Dialao et jusqu’à Aldébaran. Services imaginaires d’un site parodique.',
+  desc: 'Dépannage de vaisseau doré, cours de flûte de pan et sacre à domicile, à Toubab Dialao et jusqu’à Aldébaran.',
   corps: `${tete('Services', 'Mes services cosmiques à Toubab Dialao', 'Un roi a des frais. Entre deux sacres, je dépanne, j’enseigne et je me déplace.')}
 <section class="bloc"><div class="cadre"><h2>Ce que je propose</h2><ul class="liste">
 <li><h3><a href="/depannage-vaisseau/">Dépannage de vaisseau doré</a></h3><p>Moteur, rayon tracteur, redorure complète. Jusqu’à 300 mètres de long, au-delà il faut prévenir la mairie.</p><span class="prix">40 pièces d’or</span></li>
@@ -94,7 +94,7 @@ ${etape('2026', 'Paris', 'Candidat en août, invité de LEGEND en décembre. Pou
 <dt>Et si la fin du monde tombe pendant l’intervention ?</dt><dd>La main-d’œuvre est offerte. Les pièces détachées restent à votre charge.</dd></dl></div></section>` },
 
 { url: '/depannage-vaisseau/', nom: 'Dépannage de vaisseau', titre: 'Dépannage de vaisseau doré à Toubab Dialao | Parodie',
-  desc: 'Rayon tracteur bloqué, dorure ternie, équipage introuvable : pannes courantes et tarifs du dépannage de vaisseau à Toubab Dialao. Page parodique.',
+  desc: 'Rayon tracteur bloqué, dorure ternie, équipage introuvable : pannes courantes et tarifs du dépannage de vaisseau à Toubab Dialao.',
   corps: `${tete('Dépannage de vaisseau', 'Dépannage de vaisseau doré à Toubab Dialao', 'Toutes marques, toutes dimensions physiques. Je viens avec ma caisse à outils et une très grande échelle.', 1)}
 <section class="bloc"><div class="cadre colonnes large">${photo('rivage')}<div><h2>Pannes courantes</h2>${table(['Symptôme', 'Cause probable', 'Pièces d’or'], [
 ['Le vaisseau n’apparaît que quand personne ne filme', 'Timidité du modèle, réglage d’usine', '25'],
@@ -107,7 +107,7 @@ ${etape('2026', 'Paris', 'Candidat en août, invité de LEGEND en décembre. Pou
 ${appel('La dorure coûte cher', 'Trois cents mètres de vaisseau, un mètre à la fois. Chaque don compte.')}` },
 
 { url: '/flute-de-pan/', nom: 'Flûte de pan', titre: 'Cours de flûte de pan à Toubab Dialao, à jouer en ligne | Parodie',
-  desc: 'Jouez de la flûte de pan dans votre navigateur, au doigt ou au clavier, avec les conseils parodiques du Grand Monarque. Première leçon gratuite.',
+  desc: 'Jouez de la flûte de pan dans votre navigateur, au doigt ou au clavier, avec les conseils du Grand Monarque. Première leçon gratuite.',
   corps: `${tete('Flûte de pan', 'Cours de flûte de pan à Toubab Dialao', 'La première leçon est offerte et commence tout de suite. Prévenez vos collègues, ou pas.', 1)}
 <section class="bloc"><div class="cadre colonnes large"><div><h2>Soufflez, ça joue</h2><p>Touchez un tuyau, glissez d’un bout à l’autre, ou utilisez les touches 1 à 8 du clavier.</p>
 <div class="flute" role="group" aria-label="Flûte de pan à huit tuyaux">${notes.map((n, i) => `<button type="button" style="height:${100 - i * 7.5}%" aria-label="${n}${i === 7 ? ' aigu' : ''}, touche ${i + 1}">${n}</button>`).join('')}</div>
@@ -130,25 +130,25 @@ ${appel('La leçon vous a plu ?', 'Une pièce d’or imaginaire paie une note. L
 ${appel('Une date en tête ?', 'Évitez les 21 décembre, on m’a déjà fait le coup.')}` },
 
 { url: '/photos/', nom: 'Photos', titre: 'Photos du Grand Monarque, légendées par ses parodistes',
-  desc: 'Bugarach, le plateau de LEGEND, le livre et la figurine : onze photos de Sylvain Durif, avec des légendes inventées. Page parodique.',
+  desc: 'Bugarach, le plateau de LEGEND, le livre et la figurine : onze photos de Sylvain Durif, avec des légendes inventées.',
   corps: `${tete('Photos', 'Onze photos du Grand Monarque', 'Les images sont vraies, les légendes sont inventées.')}
 <section class="bloc"><h2 class="cache">Galerie</h2><div class="cadre galerie">${['clap', 'bugarach', 'figurine', 'plateau', 'main-levee', 'legend', 'flute', 'video-personnalisee', 'livre', 'rivage', 'portrait-officiel'].map(n => photo(n)).join('')}</div></section>` },
 
 { url: '/avis/', nom: 'Avis', titre: 'Les avis sur le Grand Monarque, de la plage à Aldébaran | Parodie',
-  desc: 'Un goéland, un vaisseau de 300 mètres et la fin du monde donnent leur avis sur le Grand Monarque. Avis entièrement inventés, page parodique.',
+  desc: 'Un goéland, un vaisseau de 300 mètres et la fin du monde donnent leur avis sur le Grand Monarque. Avis entièrement inventés,',
   corps: `${tete('Avis', 'Ce qu’on dit de moi à Toubab Dialao et au-delà', 'Tous ces avis sont inventés. Le goéland a refusé de confirmer le sien.')}
 <section class="bloc"><h2 class="cache">Avis et réponses</h2><ul class="cadre avis">${avis.map(unAvis).join('')}</ul></section>
 ${appel('À votre tour', 'Un don laisse une meilleure impression qu’un commentaire.')}` },
 
 { url: '/don/', nom: 'Faire un don', titre: 'Faire un don à la monarchie cosmique | Parodie',
-  desc: 'Une note de flûte, une rayure de gilet ou un château : choisissez votre don à la monarchie cosmique. Page parodique, aucun paiement réel.',
+  desc: 'Une note de flûte, une rayure de gilet ou un château : choisissez votre don à la monarchie cosmique. Aucun paiement réel juste avec votre Ame.',
   corps: `${tete('Faire un don', 'Un don à la monarchie cosmique', 'Un royaume sans impôts vit de la générosité de ses sujets. Choisissez ce que vous m’offrez.')}
 <section class="bloc"><div class="cadre"><h2 class="cache">Choisir un don</h2><ul class="dons">${dons.map(([prix, nom, texte]) => `<li><p class="montant">${prix}<span>${prix === '1' ? 'pièce d’or' : prix.includes('m') ? 'de pièces d’or' : 'pièces d’or'}</span></p><div><h3>${nom}</h3><p>${texte}</p></div><a class="bouton" href="${cfg.videoDon}" rel="noopener" aria-label="Faire ce don : ${nom}">Faire ce don</a></li>`).join('')}</ul>
 <p class="petit">Les pièces d’or sont imaginaires. Aucun paiement n’a lieu, aucune coordonnée n’est demandée et rien n’est versé à un candidat.</p></div></section>
 <section class="bloc gris"><div class="cadre colonnes"><div><h2>Où va votre argent</h2><p>Nulle part, puisqu’il n’y en a pas. C’est la comptabilité la plus transparente de la campagne.</p></div>${photo('clap')}</div></section>` },
 
 { url: '/parodie/', nom: 'Le vrai et le faux', titre: 'Le vrai et le faux sur le Grand Monarque | À propos de cette parodie',
-  desc: 'Ce site est une parodie sans lien avec Sylvain Durif ni sa campagne. Ce qui est inventé, ce qui a vraiment été dit ou fait, avec les sources.',
+  desc: 'Ce site est une parodie. Ce qui est inventé, ce qui a vraiment été dit ou fait, avec les sources.',
   corps: `${tete('Le vrai et le faux', 'Le vrai et le faux sur le Grand Monarque', 'Ce site est une parodie. Sylvain Durif ne l’a ni écrit ni approuvé, et il n’a aucun lien avec sa campagne pour 2027.')}
 <section class="bloc"><div class="cadre colonnes"><div><h2>Ce qui est inventé</h2><ul class="points">
 <li>Tous les textes à la première personne. Ils sont écrits par les auteurs de la parodie, ce ne sont pas des citations de Sylvain Durif.</li><li>Les titres de grand rabbin et d’imam, ainsi que ses royaumes de Choisy-le-Roi et de Châteauneuf-du-Pape.</li><li>Les légendes des photos.</li><li>Les services, les tarifs, les avis et les dons. Aucun argent n’est demandé ni reçu, et les boutons de don ouvrent une vidéo.</li></ul></div>
