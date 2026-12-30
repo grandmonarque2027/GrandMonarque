@@ -30,7 +30,7 @@ const dons = [
 ];
 
 export default cfg => [
-{ url: '/', nom: 'Qui je suis', titre: 'Qui je suis : le Grand Monarque | Parodie de Sylvain Durif',
+{ url: '/', nom: 'Qui je suis ?', titre: 'Qui je suis : le Grand Monarque | Parodie de Sylvain Durif',
   desc: 'Roi, Christ cosmique, flûtiste et ancien d’IBM : l’autobiographie du Grand Monarque, de Nantua à Toubab Dialao en passant par Aldébaran.',
   corps: `
 <header class="hero">${image('plateau', true)}<div class="cadre"><p class="mention">Autobiographie</p>
